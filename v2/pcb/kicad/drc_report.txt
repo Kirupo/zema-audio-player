@@ -1,0 +1,32 @@
+** Drc report for ZemaV3.kicad_pcb **
+** Created on 2026-12-07T08:51:04+0300 **
+
+** Found 6 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 192.0000 mm): Segment on Edge.Cuts
+    @(99.8500 mm, 134.0000 mm): Reference field of C18
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 192.0000 mm): Segment on Edge.Cuts
+    @(99.5000 mm, 115.3000 mm): Segment of J4 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 192.0000 mm): Segment on Edge.Cuts
+    @(100.0000 mm, 114.8000 mm): Segment of J4 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 192.0000 mm): Segment on Edge.Cuts
+    @(99.8500 mm, 123.0000 mm): Reference field of C17
+[lib_footprint_mismatch]: Footprint 'SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias' does not match copy in library 'Package_SO'.
+    Local override; warning
+    @(138.0000 mm, 128.0000 mm): Footprint U1
+[lib_footprint_mismatch]: Footprint 'ESP32-WROOM-32E' does not match copy in library 'RF_Module'.
+    Local override; warning
+    @(139.5000 mm, 189.4400 mm): Footprint U3
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

@@ -1,0 +1,42 @@
+# Zema v3 - one-shot FlatCAM Evo 1.12 script.  In the Tcl Shell:  source "<this file>"
+# Writes 5 G-code files into the same folder. All numbers in mm.
+# Bits: 0.1 mm 20deg V-bit (isolation), 0.4 mm drill (vias), 0.8 mm drill/end mill (holes), 1.0 mm end mill (cut-out).
+
+set D "C:/Users/HP/OneDrive/Desktop/Classes/work/portfolio-2027/06_zema-audio-player/v3/pcb/flatcam"
+
+# (start from an empty project: File > New Project before running)
+
+open_gerber   $D/ZemaV3-F_Cu.gtl      -outname top
+open_gerber   $D/ZemaV3-B_Cu.gbl      -outname bot
+open_gerber   $D/ZemaV3-Edge_Cuts.gm1 -outname edge
+open_excellon $D/ZemaV3.drl           -outname drl
+
+# bottom layer is milled after flipping the board left-right
+mirror bot -axis Y -box edge
+
+# 1) top copper isolation
+isolate top -dia 0.1 -passes 1 -overlap 0 -outname top_iso
+cncjob top_iso -dia 0.1 -z_cut -0.05 -z_move 2 -feedrate 120 -feedrate_z 60 -spindlespeed 10000 -outname top_cnc
+write_gcode top_cnc $D/1_top_isolation.nc
+
+# 2a) vias (0.3 / 0.4 / 0.5 mm holes) with a 0.4 mm drill - a 0.8 mm bit would wipe out their 0.6-1.0 mm pads
+drillcncjob drl -drilled_dias 0.3,0.4,0.5 -drillz -1.8 -travelz 2 -feedrate_z 40 -spindlespeed 10000 -toolchange 0 -outname drl_vias
+write_gcode drl_vias $D/2a_drill_vias_0.4mm.nc
+
+# 2b) component holes 0.6 - 0.9 mm with the 0.8 mm drill
+drillcncjob drl -drilled_dias 0.6,0.75,0.9 -drillz -1.8 -travelz 2 -feedrate_z 60 -spindlespeed 10000 -toolchange 0 -outname drl_small
+write_gcode drl_small $D/2b_drill_0.8mm.nc
+
+# 3) holes 1.0 - 2.2 mm milled out with the same 0.8 mm bit (no bit change)
+cncjob drl -tools 9,10,11,12 -mill_dia 0.8 -milling_type drills -z_cut -1.8 -dpp 0.6 -z_move 2 -feedrate 60 -feedrate_z 60 -spindlespeed 10000 -outname drl_big
+write_gcode drl_big $D/3_mill_big_holes.nc
+
+# 4) flip the board, then bottom copper isolation
+isolate bot -dia 0.1 -passes 1 -overlap 0 -outname bot_iso
+cncjob bot_iso -dia 0.1 -z_cut -0.05 -z_move 2 -feedrate 120 -feedrate_z 60 -spindlespeed 10000 -outname bot_cnc
+write_gcode bot_cnc $D/4_bottom_isolation.nc
+
+# 5) board outline cut-out (follows the rounded corners), 4 tabs
+geocutout edge -dia 1.0 -margin 0 -gapsize 2 -gaps 4 -outname edge_cut
+cncjob edge_cut -dia 1.0 -z_cut -1.8 -dpp 0.5 -z_move 2 -feedrate 100 -feedrate_z 60 -spindlespeed 10000 -outname edge_cnc
+write_gcode edge_cnc $D/5_cutout.nc

@@ -1,0 +1,46 @@
+MATERIALS - 06 Zema v3 (pocket music player, chip-down board)
+Every part is hand-solderable. Finest pitch: J5 display FPC connector, 0.5 mm (drag-solder with flux, check bridges with a loupe).
+Cost-down rev (Dec 2026): bare display panel on an FPC connector instead of the ready-made module, ESP32 without PSRAM.
+MPN = manufacturer part number. LCSC codes not filled in yet - add them as you order (one at a time, per the FEDEVEL video).
+=====================================================================================================
+Ref            Qty  Part                                   MPN                        Package
+-----------------------------------------------------------------------------------------------------
+U3             1    ESP32-WROOM-32E-N4 (Wi-Fi + BT Classic, 4 MB flash, no PSRAM)  ESP32-WROOM-32E-N4 (LCSC C701341)  module, 1.27 mm castellated
+U4             1    PT8211 16-bit stereo I2S DAC           PT8211-S                 SOP-8
+U5             1    TDA1308 headphone amplifier            TDA1308T                  SO-8
+U1             1    TP4056 1 A Li-ion charger (set 580 mA) TP4056-42-ESOP8          ESOP-8
+U2             1    AP2112K-3.3 600 mA LDO                 AP2112K-3.3TRG1          SOT-23-5
+J1             1    USB-C 6-pin, power only (charging)     GCT USB4125-GF-A (or TYPE-C-6P)   SMD + THT shell
+J2             1    JST-PH 2-pin right-angle (battery)     S2B-PH-K-S              THT
+J3             1    1x6 2.54 mm header (programming)       any                               THT
+J4             1    3.5 mm jack, 4-pole                    PJ-320E                 THT
+J5             1    14-pin 0.5 mm FPC connector (ZIF)      Hirose FH12-14S-0.5SH(55)  SMD
+Q1             1    N-MOSFET, backlight switch (low side)  AO3400A                   SOT-23
+R30            1    22 ohm, backlight current (~45-55 mA)  any 1 %                           0805
+R31            1    10k, Q1 gate pull-down (backlight off at boot)  any                0805
+J6             1    microSD push-push                      Hirose DM3AT-SF-PEJM5   SMD, 1.1 mm pitch
+SW1            1    Slide switch, right-angle (power)      C&K OS102011MA1QN1     THT
+SW2, SW3       2    Small tact switch (RESET, BOOT)        C&K PTS810 SJM 250 SMTR LFS       SMD 4.2x3.2
+SW4-SW8        5    6x6 tact switch, 4.3 mm (keys)         C&K PTS645SM43SMTR92    SMD 6x6
+FB1, FB2       2    Ferrite bead 600R@100MHz               BLM21PG601SN1D            0805
+C17, C18       2    220 uF 6.3 V electrolytic (HP coupling)  any                             SMD 6.3x5.4
+C5             1    22 uF 10 V X5R                         any                               1206
+C1,C2,C4,C9,C11,C14,C16,C19,C20  9  10 uF 10 V X5R         any                               0805
+C3, C7, C12, C13  4  1 uF 16 V X7R                         any                               0805
+C6,C8,C10,C15,C21,C22  6  100 nF 50 V X7R                  any                               0805
+R1, R2         2    5.1k (USB-C CC)                        any 1 %                           0805
+R3             1    2k (TP4056 PROG, 580 mA)               any 1 %                           0805
+R4, R5         2    1k (LEDs)                              any                               0805
+R6-R9          4    100k (battery / USB sense)             any 1 %                           0805
+R10,R11,R12-R15,R18-R25,R28  10k  (16 pcs)                 any 1 %                           0805
+R16, R17       2    47k (amp bias)                         any                               0805
+R26 2.2k, R27 4.7k, R29 22k   key ladder                   any 1 %                           0805
+D1, D2         2    LED red (charging), green (full)       any                               0805
+H1-H3          3    M2 x 12 self-tapping screws            -                                 -
+-              1    2.0in IPS ST7789 240x320 bare panel, 14-pin 0.5 mm FPC   EastRising ER-TFT020-3 (buydisplay.com)
+                    34.6 x 47.8 x 2.0 mm. Pinout: 1 NC, 2 GND, 3 LED-, 4 LED+, 5 GND, 6 RESET, 7 RS(DC), 8 SDA, 9 SCK,
+                    10 VDD, 11 IOVDD, 12 CS, 13 GND, 14 NC. Backlight 3 LEDs in parallel, 60 mA max, Vf 2.9-3.1 V.
+                    Sits in a frame under the lid window, FPC tail on the top edge folds down into J5.
+-              1    LiPo 1S 3.7 V 1200 mAh 60x35x5 mm WITH protection board, JST-PH lead
+-              1    microSD card 4-32 GB (FAT32)
+-              ~30 g PETG/PLA (base, lid, 5 caps)  +  1 mm clear acrylic 35 x 45 mm (laser)
