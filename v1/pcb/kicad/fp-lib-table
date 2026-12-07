@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "ZemaSlim")(type "KiCad")(uri "${KIPRJMOD}/ZemaSlim.pretty")(options "")(descr "Zema Slim footprints"))
+)

@@ -1,0 +1,24 @@
+MATERIALS - 06 Zema pocket music player (hand-soldered PCB)
+Status: HAVE = already owned / shop | BUY = need to get
+=====================================================================
+Item                                   Qty      Spec / notes                         Status
+---------------------------------------------------------------------
+ESP32-WROVER-E module (8 MB PSRAM)     1        Bluetooth Classic audio needs it      BUY
+CH340C (SOIC-16)                       1        USB programming                       BUY
+USB-C receptacle (through-hole legs)   1        charging + programming                BUY
+PCM5102A I2S DAC (TSSOP-20)            1        hand-solderable with flux             BUY
+TPA6111A2 headphone amp (SOIC-8/MSOP-8) 1       replaces QFN amp, hand-solderable     BUY
+3.5 mm jack PJ-320A (with detect)      1        headphone output                      BUY
+microSD socket (push-push)             1                                              BUY
+microSD card 16-32 GB                  1                                              BUY / HAVE ?
+18650 cell, PROTECTED, branded         1        Samsung/LG/Sony/Panasonic, not no-name BUY
+18650 holder (PCB mount)               1                                              BUY
+TP4056 charger IC (ESOP-8)             1        1 A charge                            BUY
+DW01A + FS8205A                        1 each   battery protection                    BUY
+AP2112K-3.3 or ME6211 LDO (SOT-23-5)   1        3.3 V from the cell                   BUY
+Slide power switch                     1                                              BUY
+Rotary encoder KY-040                  1        volume                                HAVE (kit)
+Tactile buttons 6x6                    3        prev / next / mode                    HAVE
+Screen                                 1        WAITING: you are finding a small phone screen   TBD
+0805 resistors/caps kit                1                                              BUY
+Enclosure                              1        3D print or laser-cut acrylic         MAKE (shop)

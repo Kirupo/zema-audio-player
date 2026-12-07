@@ -1,0 +1,10 @@
+{
+ "outer_mm": [
+  104.0,
+  78.0,
+  38.6
+ ],
+ "base_volume_cm3": 34.9,
+ "lid_volume_cm3": 20.8,
+ "interferences": {}
+}

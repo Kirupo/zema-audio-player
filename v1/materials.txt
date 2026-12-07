@@ -1,0 +1,26 @@
+MATERIALS - 06 Zema Slim (pocket music player)
+Source: Vector4 Engineering, https://vector4engineering.com  (prices and stock checked 28 Nov 2026)
+Status: V4 = sold by Vector4 (Br) | V4? = category exists, item not confirmed - ask at the counter | HAVE
+=====================================================================================================
+Item                                  Qty     Ref           Vector4 product / note                    Br each  Status
+-----------------------------------------------------------------------------------------------------
+Seeed Studio XIAO ESP32C3             1       U1            "Seeed Studio XIAO ESP32", in stock       2,950    V4
+DFPlayer Mini MP3 module              1       U2            "DFPlayer Mini"                             550    V4
+0.96" OLED SSD1306 I2C                1       U3            "0.96 OLED" (check pin order GND VCC SCL SDA) 950  V4
+LiPo 3.7 V 1200 mAh, 60x35x5 mm       1       J1            "LiPo 3.7V 1200mAh", OUT OF STOCK         1,200    V4 (order / wait)
+  fallback: any 1S pouch cell <= 60 x 35 x 5 mm with protection board
+microSD card 4-32 GB (FAT32)          1                     any                                          -     HAVE
+Tactile switch 6x6x5 mm THT           5 (+2)  SW1-SW5       Switches                                    ~20    V4?
+SS12D00 slide switch                  1       SW6           Switches                                    ~50    V4?
+3.5 mm jack PJ-320E (4-pole, THT)     1       J2            Connectors (any PJ-320 with 4 legs fits)    ~50    V4?
+Electrolytic capacitor 100 uF 6.3 V   3       C1, C4, C5    "Electrolytic Capacitor" (5 mm dia, lay flat) 15   V4
+Ceramic capacitor 100 nF              3       C2, C3, C6    "Ceramic Capacitor"                          10    V4
+Resistor 1/4 W                        1k x1, 2.2k x1, 4.7k x1, 10k x4, 22k x1, 100k x2  "Resistor"      10    V4
+Pin header 2.54 mm (cut flush)        1 strip U1, U2, U3    Connectors and Headers                      ~50    V4?
+PCB 80 x 50 mm, 2 layers              1                     mill on the 3018 at Vector4, or JLCPCB       -     HAVE (shop)
+M2 x 12 mm screws (self-tapping)      4                     enclosure                                    -     V4?
+PETG or PLA filament                  ~25 g                 base, lid, caps (3D printer at Vector4)      -     HAVE (shop)
+Clear acrylic 1 mm                    28x17 mm              display window (laser)                       -     HAVE (shop)
+Double-sided foam tape                -                     battery                                      -     HAVE
+-----------------------------------------------------------------------------------------------------
+Approx. cost of V4 items: about 6,500 Br

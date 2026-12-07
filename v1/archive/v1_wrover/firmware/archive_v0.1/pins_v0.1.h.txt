@@ -1,0 +1,22 @@
+#pragma once
+// Zema pocket player: pin map for the Zema PCB (ESP32-WROVER-E, 8 MB PSRAM)
+// I2S -> PCM5102A DAC -> TPA6132A2 headphone amp -> 3.5 mm jack
+#define I2S_BCLK   26
+#define I2S_LRCK   25
+#define I2S_DOUT   22
+#define AMP_EN     21   // headphone amp enable (HIGH = on), off in sleep / BT-source mode
+#define JACK_DET   39   // 3.5 mm jack switch: LOW = plug inserted
+// microSD (SDMMC 1-bit): CLK 14, CMD 15, D0 2 (fixed ESP32 pins, 10k pull-ups on PCB)
+// Display (I2C OLED SH1106 1.3" or SSD1306 0.96", or Nokia 5110 via SPI header)
+#define OLED_SDA   18
+#define OLED_SCL   19
+// Controls
+#define ENC_A      32   // KY-040-style rotary encoder: volume / scroll
+#define ENC_B      33
+#define ENC_SW     27   // push: select / play-pause
+#define BTN_PREV   13
+#define BTN_NEXT   12   // strapping pin: external pull-down on PCB, button pulls HIGH
+#define BTN_MODE   0    // BOOT button doubles as MODE (hold 2 s = change mode)
+// Power
+#define VBAT_ADC   34   // battery through 100k/100k divider
+#define CHG_STAT   35   // charger STAT, LOW = charging

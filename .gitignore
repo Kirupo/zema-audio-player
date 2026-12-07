@@ -1,0 +1,14 @@
+# KiCad / MCP scratch and backups
+**/.mcp-backups/
+**/*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+**/routing/*.dsn
+*_drc_violations.json
+
+# local secrets and tooling
+secrets.h
+.env
+__pycache__/
+.venv/

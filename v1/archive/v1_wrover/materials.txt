@@ -1,0 +1,40 @@
+MATERIALS - 06 Zema pocket music player (PCB rev A, hand-soldered)
+Status: HAVE = already owned / shop | BUY = need to get
+Full reference list: pcb/kicad/Zema.net (BOM). All passives are 0805.
+=========================================================================================
+Item                                    Qty   Spec / notes                              Status
+-----------------------------------------------------------------------------------------
+PCB, Zema rev A                         5     JLCPCB 2-layer 1.6 mm, 92 x 72 mm, HASL   BUY
+ESP32-WROVER-E (8 MB PSRAM, N4R8/N8R8)  1     Bluetooth Classic audio needs it          BUY
+CH340C (SOIC-16)                        1     USB-serial, no crystal                    BUY
+MMBT3904 (SOT-23)                       2     auto-program transistors                  BUY
+USB-C receptacle HRO TYPE-C-31-M-12     1     16-pin, through-hole shell legs           BUY
+Polyfuse 1812, 0.5 A hold               1     F1                                        BUY
+TP4056 (ESOP-8 with pad)                1     charger, 580 mA set by 2k                 BUY
+DW01A (SOT-23-6)                        1     battery protection                        BUY
+FS8205A (TSSOP-8)                       1     dual MOSFET for protection                BUY
+AO3401A (SOT-23)                        1     load-sharing P-FET                        BUY
+SS14 Schottky (SMA)                     1     USB -> SYS                                BUY
+AP2112K-3.3 (SOT-23-5)                  2     digital and audio 3.3 V                   BUY
+PCM5102A (TSSOP-20)                     1     I2S DAC                                   BUY
+TPA6111A2D (SOIC-8)                     1     headphone amp                             BUY
+CUI SJ1-3525N 3.5 mm jack               1     with tip-normal detect switch             BUY
+Molex 104031-0811 microSD socket        1     push-push                                 BUY
+microSD card 16-32 GB (FAT32)           1                                               BUY / HAVE ?
+18650 cell, PROTECTED, branded          1     Samsung/LG/Sony/Panasonic, ~3000 mAh      BUY
+BH-18650-PC battery holder (MPD)        1     PCB mount, sits on the bottom side        BUY
+C&K OS102011MA1Q slide switch           1     right-angle, power                        BUY
+EC11E encoder with switch, 20 mm shaft  1     volume, + knob (6 mm D shaft)             BUY
+Tactile switch 6x6 THT                  4     reset, mode, prev, next                   HAVE
+LED 0805 red + green                    1+1   charge / full                             HAVE ?
+Electrolytic 220 uF 6.3 V, 6.3x5.4 SMD  2     headphone coupling                        BUY
+0805 resistor kit (0R-100k)             1     values in BOM                             BUY
+0805 capacitor kit (2.2nF-22uF)         1     values in BOM, X7R/X5R                    BUY
+Pin header 2.54 mm, RIGHT-ANGLE         1x4 + 1x8  display connectors J2 / J3           HAVE
+Dupont / JST cable, 4-wire, 10 cm       1     PCB to lid display                        HAVE
+Screen, default: 1.3" SH1106 I2C OLED   1     128x64, 4-pin (GND VCC SCL SDA)           BUY
+Screen, option: 1.3" ST7789 SPI TFT     1     240x240, 8-pin (GND VCC SCL SDA RES DC CS BLK)   OPTIONAL
+M2.5 x 20 pan screws + heat-set inserts 4    lid + PCB clamp into base standoffs       BUY
+M2 x 5 screws                           4     display to lid                            BUY
+Enclosure                               1     104 x 78 x 38.6 mm, PETG print (cad/step)  MAKE (shop)
+Flux, 0.3 mm solder wick, hot-air       -     for TSSOP and the exposed pads            HAVE

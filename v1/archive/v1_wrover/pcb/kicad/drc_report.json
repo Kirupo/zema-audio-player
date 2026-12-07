@@ -1,0 +1,65 @@
+** Drc report for Zema.kicad_pcb **
+** Created on 2026-11-24T16:25:28+0300 **
+
+** Found 15 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(138.0000 mm, 54.0000 mm): Arc on Edge.Cuts
+    @(141.5000 mm, 53.3000 mm): Polygon of U6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.0000 mm, 54.0000 mm): Segment on Edge.Cuts
+    @(142.1800 mm, 81.0000 mm): Reference field of J4
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(54.0000 mm, 54.0000 mm): Arc on Edge.Cuts
+    @(54.0000 mm, 50.3500 mm): Reference field of H1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(138.0000 mm, 122.0000 mm): Segment on Edge.Cuts
+    @(129.0000 mm, 121.9500 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(138.0000 mm, 122.0000 mm): Segment on Edge.Cuts
+    @(130.0000 mm, 118.9500 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(138.0000 mm, 122.0000 mm): Segment on Edge.Cuts
+    @(134.0000 mm, 121.9500 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(138.0000 mm, 122.0000 mm): Segment on Edge.Cuts
+    @(135.0000 mm, 120.1500 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(138.0000 mm, 122.0000 mm): Segment on Edge.Cuts
+    @(135.0000 mm, 121.9500 mm): Segment of J5 on F.Silkscreen
+[lib_footprint_mismatch]: Footprint 'SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias' does not match copy in library 'Package_SO'.
+    Local override; warning
+    @(65.0000 mm, 83.5000 mm): Footprint U2
+[lib_footprint_mismatch]: Footprint 'ESP32-WROOM-32E' does not match copy in library 'RF_Module'.
+    Local override; warning
+    @(135.5000 mm, 62.5000 mm): Footprint U6
+[lib_footprint_mismatch]: Footprint 'Jack_3.5mm_CUI_SJ1-3525N_Horizontal' does not match copy in library 'Connector_Audio'.
+    Local override; warning
+    @(132.0000 mm, 115.6500 mm): Footprint J5
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(121.9500 mm, 118.5000 mm): Reference field of R38
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(102.0000 mm, 101.5500 mm): Reference field of R29
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.7387 mm, 102.2350 mm): Segment of C22 on F.Silkscreen
+    @(113.2000 mm, 102.8500 mm): Reference field of R35
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(121.9500 mm, 118.5000 mm): Reference field of R38
+    @(121.7350 mm, 118.7271 mm): Segment of R37 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **
