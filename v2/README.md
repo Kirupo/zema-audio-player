@@ -3,7 +3,6 @@
 > This is **Version 2** of the repo (files keep the internal name `ZemaV3`). Version 1 is in [`../v1`](../v1/README.md).
 > The FlatCAM `.nc` G-code is not included: re-run `pcb/flatcam/zema_v3_flatcam.FlatScript` in FlatCAM to generate it.
 
-
 52 x 96 mm 2-layer board, chips soldered straight to the board in the same style as MediTracker v2: copper fill on both sides,
 0805 parts, 3D models, and the lion + "K. GIRMA" mark. Plays MP3s from microSD to the 3.5 mm jack or to
 Bluetooth headphones. Every part can be soldered by hand; the finest pitch is the 0.5 mm display FPC connector (drag-solder with flux).
@@ -12,7 +11,7 @@ Bluetooth headphones. Every part can be soldered by hand; the finest pitch is th
 
 ![PCB top](docs/ZemaV3_pcb_top.png)
 
-| | Version 1, "Slim" (`../v1`) | **Version 2 (this folder)** |
+| | v2 Slim (`../`) | **v3 (this folder)** |
 |---|---|---|
 | Screen | 0.96" mono OLED, about 15 % of the top | **2.0" IPS colour 240x320 bare panel (EastRising ER-TFT020-3) on a 14-pin FPC, about 45 % of the top** |
 | Brain | XIAO ESP32C3 module | **ESP32-WROOM-32E-N4 on the board** (Bluetooth Classic, so A2DP works) |
@@ -26,11 +25,11 @@ Bluetooth headphones. Every part can be soldered by hand; the finest pitch is th
 | Item | State |
 |---|---|
 | Schematic (`pcb/kicad/ZemaV3.kicad_sch`) | Done. ERC 0. All 194 pin-to-net connections checked by script against the design |
-| PCB | Re-routed for the cost-down revision (hand fan-out at the 0.5 mm FPC connector, the rest by Freerouting, CC1 by hand). **DRC 0 errors, 0 unconnected, schematic parity OK**, 6 warnings accepted (see below) |
+| PCB | Re-routed after the decoupling fix (hand fan-out at the 0.5 mm FPC connector, the rest by Freerouting, CC1 and the backlight line by hand, 128 GND stitching vias). **DRC 0 errors, 0 unconnected, schematic parity OK**, 6 warnings accepted (see below). Netcheck: 194/194 |
 | Gerbers | `pcb/kicad/ZemaV3_JLCPCB_gerbers.zip` (upload as-is), loose files + drill maps in `pcb/kicad/gerber/` |
 | Enclosure | `cad/`: base, lid (now with a frame that holds the bare panel under the window), key cap, acrylic window (STEP + STL), assembly, fit check: 0 interferences |
 | FlatCAM G-code | **Re-run the script** (`pcb/flatcam/zema_v3_flatcam.FlatScript`): the Gerbers and drill file next to it are new, the `.nc` files are from the old board |
-| Firmware 3.0 | **Not written yet.** v2 firmware will not run on this board (different chip, display and audio) |
+| Firmware 3.0 | `firmware/Zema3_Player/`: written and compiles (arduino-esp32 2.0.17, 1.52 MB of 3 MB). **Not yet tested on a board** |
 
 ## Parts cost per unit (USD, Dec 2026, before shipping/duty/packaging)
 | | @10 | @100 | @1000 |
@@ -45,7 +44,7 @@ ESP32-N4 and bare-panel prices are LCSC / BuyDisplay listings; battery, case, PC
 | Function | GPIO |
 |---|---|
 | SPI SCK / MOSI / MISO (display + microSD shared) | 18 / 23 / 19 |
-| LCD CS / DC / RST / backlight PWM (through Q1) | 5 / 21 / 4 / 17 |
+| LCD CS / DC / RST / backlight PWM (through Q1) | 5 / 21 / 4 / 2 (IO2 is a boot-strap pin; R31 holds it low, which is what flashing needs) |
 | SD CS / card detect | 13 / 22 |
 | I2S BCK / WS / DATA to PT8211 | 26 / 25 / 27 |
 | Keys (5 on one ADC ladder: 0 / 2.2k / 4.7k / 10k / 22k) | 36 (VP) |
@@ -64,7 +63,7 @@ ESP32-N4 and bare-panel prices are LCSC / BuyDisplay listings; battery, case, PC
 | 6 | Mill on the 3018 | **NO** | The 0.5 mm FPC pads (0.2 mm gaps) and the unplated vias make a milled board impractical. **Order the bare board from JLCPCB and hand-solder it.** The FlatCAM files are kept for practice boards only |
 | 7 | Connectors at the board edge | PASS | USB-C, microSD, slide switch on the right edge, jack on top; WROOM antenna hangs off the bottom edge with no copper under it (Espressif guideline). Charge LEDs D1/D2 moved next to the USB-C port (lid pin-holes moved with them) |
 | 8 | Audio ground | PASS (layout) | DAC + amp sit top-left, far from the ESP32 (bottom-right, back). DAC and amp each get their own ferrite-filtered supply. One solid GND plane (no split) |
-| 9 | Decoupling at every IC | **FIX** | U1, U2, U4, U5, display and SD have caps next to the pins. **ESP32 C8/C9 sit at the LDO, about 20 mm from the module's 3V3 pin.** Fix: move one 10 µF + 100 nF next to U3 pin 2 and re-route that corner (waiting for your OK) |
+| 9 | Decoupling at every IC | PASS | C8/C9 now sit at U3 pin 2 (3V3); C4/C5 at the LDO output, C3 at its input, C1/C2 at the charger, C10/C11 at the DAC, C14-C16 at the amp, C19 at the display, C20/C21 at the microSD. Board re-routed and checked |
 | 10 | Mounting holes match the bosses | PASS | 3 x M2 (H1, H2, H3). H4 was removed because it hit the NEXT key |
 | 11 | ERC / DRC / parity | PASS | ERC 0; DRC 0 errors / 0 unconnected; parity OK |
 | V1 | Verified MPN for every part (video 01:35-02:00) | PARTIAL | MPNs are in `materials.txt`; not yet in the symbol fields. LCSC codes still to add |
@@ -76,11 +75,37 @@ DRC warnings accepted: 4 x silkscreen at the board edge (edge-mounted USB-C, mic
 
 ## Files
 ```
-v2/
+v3/
 ├─ README.md, materials.txt
 ├─ pcb/kicad/   ZemaV3.kicad_pro/.sch/.pcb, ZemaV3.kicad_sym (project symbols), kg_lion.svg,
 │               ZemaV3_JLCPCB_gerbers.zip, gerber/, drc_report.txt, routing/*.ses
+├─ firmware/    Zema3_Player/ (Arduino sketch, firmware 3.0)
 ├─ pcb/flatcam/ 3018 milling: zema_v3_flatcam.FlatScript (FlatCAM Evo 1.12) + G-code 1_top … 5_cutout.nc
 ├─ cad/         ZemaV3_PCB.step (KiCad export), step/ + stl/ (printed parts), source/zema_v3_cad.py, renders/
 └─ docs/        ZemaV3_schematic.pdf, ZemaV3.glb (3D board), ZemaV3_pcb_top.png / _bottom.png
 ```
+
+## Firmware 3.0 (`firmware/Zema3_Player/`)
+
+What it does: browse the microSD card (folders and MP3 files), play the MP3s of a folder in name order (loops), out of the headphone jack (PT8211 DAC) **or** to Bluetooth headphones (A2DP), five keys on one ADC line, battery gauge with a USB/charging mark, backlight PWM with dim/off timers, soft power-off. The screen is turned 180 degrees in software (`LCD_ROTATION 2`). Volume, output, brightness and the last folder/track are kept through power-off.
+
+| Key | Browser | Now playing |
+|---|---|---|
+| PLAY short | open folder / play track | pause / resume |
+| PLAY long (0.8 s) | go to Now playing | back to browser |
+| PLAY hold 3 s | switch off (deep sleep); press PLAY to wake | same |
+| PREV / NEXT | up / down | previous / next track |
+| PREV long | parent folder | restart track |
+| NEXT long | page down | - |
+| VOL+ / VOL- | volume | volume |
+| VOL+ long | backlight brightness step | same |
+| VOL- long | switch output jack <-> Bluetooth (the player restarts) | same |
+
+Build (Arduino IDE 2): board **ESP32 Dev Module** (esp32 core 2.0.17), Partition Scheme **Huge APP (3MB No OTA/1MB SPIFFS)**. Libraries: Adafruit GFX, Adafruit ST7735 and ST7789, Adafruit BusIO, arduino-audio-tools, arduino-libhelix, ESP32-A2DP (the last three from github.com/pschatzmann). Flash through J3 with a 3.3 V USB-serial adapter: hold BOOT, tap RESET.
+
+Settings are in `config.h`. Things to check on the first board:
+- Key thresholds: the serial log prints `keys mV` every 2 s; adjust `KEY_EDGES` if a key is misread.
+- Battery: compare the shown voltage with a meter and set `VBAT_CAL`.
+- Card-detect polarity (`SD_DET_ACTIVE_LOW`) and colours (if red/blue look swapped, the panel needs BGR order).
+- Bluetooth: set `BT_DEFAULT_NAME` to your headphones' name, or leave it empty to join the first headphones found. A2DP expects 44.1 kHz stereo MP3s (most music files).
+- File names show in ASCII only; Amharic letters show as `?` (the built-in font has no Ethiopic glyphs).

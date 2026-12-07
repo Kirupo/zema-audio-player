@@ -9403,7 +9403,7 @@
 		(uuid "fbfb38b1-07bf-4cf6-9df3-996f7bc38a4c")
 	)
 	(label "LCD_BL"
-		(at 77.47 167.64 0)
+		(at 77.47 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9804,7 +9804,7 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 167.64) (xy 77.47 167.64)
+			(xy 74.93 144.78) (xy 77.47 144.78)
 		)
 		(stroke
 			(width 0)
@@ -15512,7 +15512,7 @@
 		(uuid "fd8c8c53-3ccc-48b2-a860-0f270b098027")
 	)
 	(no_connect
-		(at 74.92999999999999 144.78)
+		(at 74.93 167.64)
 		(uuid "ee49f46f-df3f-43f6-a8eb-bb273cc42ef8")
 	)
 	(no_connect
